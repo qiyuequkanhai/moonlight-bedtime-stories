@@ -1,0 +1,1 @@
+{"description":"AI bedtime story generator for ages 2-6 — personalized story + illustration + read-aloud. Merry Shipmas 2026.","engines":{"node":">=18"},"name":"moonlight-bedtime-stories","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"module","version":"0.1.0"}

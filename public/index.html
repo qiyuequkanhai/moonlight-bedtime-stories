@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonlight Bedtime Stories · 月亮睡前故事</title>
+<meta name="description" content="A personalized AI bedtime story for your little one — with illustration and read-aloud. 为宝宝生成专属睡前故事，带配图，能朗读。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-moon">🌙</span><span data-i18n="brand">月亮睡前故事</span></div>
+  <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-i18n="heroTitle">今晚，给宝宝讲一个专属故事</h1>
+    <p class="hero-sub" data-i18n="heroSub">输入孩子的名字和喜欢的东西，生成一篇 600–800 字的睡前故事，带配图，还能朗读。</p>
+  </section>
+
+  <section class="card form-card">
+    <form id="storyForm">
+      <div class="field">
+        <label for="name" data-i18n="labelName">孩子的名字</label>
+        <input id="name" name="name" type="text" maxlength="20" value="宝宝" autocomplete="off">
+      </div>
+      <div class="field field-small">
+        <label for="age" data-i18n="labelAge">年龄</label>
+        <select id="age" name="age">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="favorites" data-i18n="labelFavorites">喜欢的东西</label>
+        <input id="favorites" name="favorites" type="text" maxlength="80" value="酸奶" autocomplete="off">
+        <span class="hint" data-i18n="hintFavorites">最多 3 样，用逗号隔开</span>
+      </div>
+      <div class="field">
+        <label for="theme" data-i18n="labelTheme">今晚的主题（可选）</label>
+        <input id="theme" name="theme" type="text" maxlength="60" autocomplete="off">
+        <div class="chips" id="themeChips"></div>
+      </div>
+      <button id="generateBtn" class="generate-btn" type="submit">
+        <span data-i18n="generate">✨ 生成今晚的故事</span>
+      </button>
+      <p id="formError" class="form-error" hidden></p>
+    </form>
+  </section>
+
+  <section id="storySection" class="card story-card" hidden>
+    <div id="illustration" class="illustration" role="img" aria-label="Story illustration"></div>
+    <h2 id="storyTitle" class="story-title"></h2>
+    <div class="player">
+      <button id="playBtn" class="player-btn primary" type="button">▶ <span data-i18n="readAloud">朗读故事</span></button>
+      <button id="pauseBtn" class="player-btn" type="button" hidden>⏸ <span data-i18n="pause">暂停</span></button>
+      <button id="stopBtn" class="player-btn" type="button" hidden>⏹ <span data-i18n="stop">停止</span></button>
+      <button id="againBtn" class="player-btn" type="button">🔁 <span data-i18n="another">再讲一个</span></button>
+      <button id="copyBtn" class="player-btn" type="button">📋 <span data-i18n="copy">复制故事</span></button>
+    </div>
+    <div id="storyBody" class="story-body"></div>
+    <p class="story-foot" data-i18n="storyFoot">读到互动句时停一停，让孩子跟着一起说。晚安，好梦。🌙</p>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footer">Moonlight Bedtime Stories · 为 2–6 岁小朋友而作 · Merry Shipmas 2026</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
